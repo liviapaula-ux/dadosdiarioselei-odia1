@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Diário — Eleição Geral 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:        #EA1D2C;
+    --red-dark:   #C4161C;
+    --red-light:  #FFECEE;
+    --red-mid:    #FF4D5A;
+    --charcoal:   #1A1A1A;
+    --gray-900:   #2C2C2C;
+    --gray-600:   #6B6B6B;
+    --gray-300:   #D9D9D9;
+    --gray-100:   #F5F5F5;
+    --white:      #FFFFFF;
+    --success:    #27AE60;
+    --warning:    #F39C12;
+    --danger:     #EA1D2C;
+    --empty:      #B0B0B0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-100);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--red);
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(234,29,44,.35);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--white);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark span {
+    font-size: 16px; font-weight: 800; color: var(--red); line-height: 1; letter-spacing: -0.5px;
+  }
+  .logo-text {
+    font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: -.2px;
+  }
+  .logo-sub {
+    font-size: 11px; font-weight: 400; color: rgba(255,255,255,.75); letter-spacing: .4px; text-transform: uppercase;
+  }
+  .header-badge {
+    background: rgba(255,255,255,.2);
+    color: var(--white);
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    letter-spacing: .3px;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1000px; /* Reduzido levemente para o print ficar mais compacto */
+    margin: 28px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--gray-300);
+  }
+
+  /* ── CARD BASE ── */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--gray-300);
+    overflow: hidden;
+  }
+
+  /* ── ACCESS PANEL (LEFT) ── */
+  .access-panel-header {
+    background: var(--charcoal);
+    padding: 16px 20px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .access-panel-header h2 {
+    font-size: 14px; font-weight: 700; color: var(--white); letter-spacing: -.1px;
+  }
+  .access-panel-header span {
+    font-size: 11px; color: rgba(255,255,255,.5); font-weight: 400; background: rgba(255,255,255,0.1); padding: 3px 8px; border-radius: 4px;
+  }
+
+  .tool-block {
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .tool-block:last-child { border-bottom: none; }
+
+  .tool-header {
+    padding: 18px 20px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tool-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red); flex-shrink: 0;
+  }
+  .tool-name {
+    font-size: 14px; font-weight: 700; color: var(--charcoal); flex: 1;
+  }
+
+  /* ── METRICS GRID (NEW) ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 20px 20px;
+  }
+  .metric-card {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .metric-card.highlight {
+    background: var(--red-light);
+    border-color: rgba(234,29,44,.2);
+  }
+  .metric-title {
+    font-size: 10px; font-weight: 600; color: var(--gray-600);
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .metric-value {
+    font-size: 26px; font-weight: 800; color: var(--charcoal); line-height: 1;
+  }
+  .metric-value.success { color: var(--success); }
+  .metric-value.warning { color: var(--warning); }
+  
+  .metric-subtitle {
+    font-size: 10px; color: var(--gray-600); font-weight: 500; margin-top: 2px;
+  }
+
+  /* ── TOOLS PANEL (RIGHT) ── */
+  .tools-header {
+    background: var(--red);
+    padding: 16px 20px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tools-header h2 {
+    font-size: 14px; font-weight: 700; color: var(--white);
+  }
+  .tools-header span {
+    font-size: 11px; color: rgba(255,255,255,.6);
+  }
+
+  .tool-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .tool-item:last-child { border-bottom: none; }
+
+  .tool-item-name {
+    font-size: 13px; font-weight: 700; color: var(--charcoal);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tool-item-name .icon {
+    font-size: 16px; line-height: 1;
+  }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 600;
+    border-radius: 6px;
+    padding: 7px 12px;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    letter-spacing: .1px;
+    transition: filter .15s, transform .1s;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(.92); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); filter: brightness(.85); }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-900);
+    border: 1px solid var(--gray-300);
+  }
+  .btn svg { flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray-600);
+    padding: 8px 0 28px;
+  }
+
+  /* ── NEW CLASSES FOR EXECUTIVE REPORT ── */
+  .kpi-hero {
+    background: var(--red);
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .kpi-hero-title { font-size: 12px; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 4px; color: var(--white); }
+  .kpi-hero-value { font-size: 48px; font-weight: 800; line-height: 1; color: var(--white); letter-spacing: -1px; }
+  .kpi-hero-compare { text-align: right; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.6; }
+  .kpi-hero-compare span { font-weight: 700; background: rgba(0,0,0,0.15); padding: 3px 8px; border-radius: 6px; margin-left: 6px; display: inline-block; }
+  .kpi-hero-compare > div { margin-bottom: 4px; }
+  .kpi-hero-compare > div:last-child { margin-bottom: 0; }
+
+  .alert-list { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .alert-item { padding: 14px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; display: flex; gap: 12px; align-items: flex-start; line-height: 1.4; }
+  .alert-warning { background: #FFF8E6; color: #9E6500; border: 1px solid #F5C842; }
+  .alert-danger { background: var(--red-light); color: var(--red-dark); border: 1px solid rgba(234,29,44,.2); }
+  .alert-success { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+  .alert-info { background: var(--gray-100); color: var(--gray-900); border: 1px solid var(--gray-300); }
+  .alert-icon { font-size: 16px; line-height: 1; margin-top: 1px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark"><span>EG</span></div>
+    <div>
+      <div class="logo-text">Eleição Geral 2026</div>
+      <div class="logo-sub">Reporte Executivo — Dia 1</div>
+    </div>
+  </div>
+  <div class="header-badge">Benefícios Tools</div>
+</header>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════
+       LEFT — ACESSOS (RESUMO 7 DIAS)
+  ══════════════════════════════════ -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    
+    <!-- KPI HERO -->
+    <div>
+      <div class="section-label">Adesão da Companhia</div>
+      <div class="card kpi-hero">
+        <div>
+          <div class="kpi-hero-title">Eleições Encerradas</div>
+          <div class="kpi-hero-value">1.739</div>
+        </div>
+        <div class="kpi-hero-compare">
+          <div>Dia 1 (2025) <span>1.343</span></div>
+          <div>Dia 1 (2024) <span>1.252</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENGAJAMENTO -->
+    <div>
+      <div class="section-label">Engajamento nas Ferramentas</div>
+      <div class="card access-panel">
+        <div class="access-panel-header">
+          <h2>Volume de Acessos</h2>
+          <span>Dados do Dia 1</span>
+        </div>
+
+        <!-- PLAYBOOK -->
+        <div class="tool-block">
+          <div class="tool-header">
+            <div class="tool-dot"></div>
+            <div class="tool-name">📋 Playbook Eleição Geral | 2026</div>
+          </div>
+          <div class="metrics-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="metric-card highlight">
+              <div class="metric-title">Acessos Totais</div>
+              <div class="metric-value">2.205</div>
+              <div class="metric-subtitle">Visualizações no dia</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title">Alcance</div>
+              <div class="metric-value success">30%</div>
+              <div class="metric-subtitle">Dos Foodlovers na base</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESQUISA -->
+        <div class="tool-block">
+          <div class="tool-header">
+            <div class="tool-dot"></div>
+            <div class="tool-name">🔍 Pesquisa eleição geral 2026</div>
+          </div>
+          <div class="metrics-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="metric-card highlight">
+              <div class="metric-title">Acessos</div>
+              <div class="metric-value">1.589</div>
+              <div class="metric-subtitle">Iniciaram o fluxo</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title">Respondentes</div>
+              <div class="metric-value">906</div>
+              <div class="metric-subtitle">Pesquisas concluídas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPARADOR DE REDE -->
+        <div class="tool-block">
+          <div class="tool-header">
+            <div class="tool-dot"></div>
+            <div class="tool-name">⚖️ Comparador de redes de saúde</div>
+          </div>
+          <div class="metrics-grid" style="grid-template-columns: 1fr;">
+            <div class="metric-card highlight">
+              <div class="metric-title">Acessos</div>
+              <div class="metric-value">422</div>
+              <div class="metric-subtitle">Consultas realizadas</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PONTOS DE ATENÇÃO -->
+    <div>
+      <div class="section-label">Operação & Estabilidade</div>
+      <div class="card access-panel">
+        <div class="access-panel-header" style="margin-bottom: 12px; background: var(--gray-900);">
+          <h2>Pontos de Atenção & Ajustes</h2>
+          <span>Status Atual</span>
+        </div>
+        
+        <div class="alert-list">
+          <div class="alert-item alert-danger">
+            <div class="alert-icon">⚠️</div>
+            <div><strong>Erro sistêmico: Cards Downgrades</strong><br>Em processo de ajuste e avaliação de impacto.</div>
+          </div>
+          <div class="alert-item alert-success">
+            <div class="alert-icon">✅</div>
+            <div><strong>Erro: Card Seguro de Vida 36</strong><br>Incidente corrigido rapidamente (30 min).</div>
+          </div>
+          <div class="alert-item alert-warning">
+            <div class="alert-icon">📢</div>
+            <div><strong>Comunicação: Valor Alimentação R$ 810</strong><br>Envio de mensagem sistêmica com valor incorreto. Broadcast com a correção enviado em seguida.</div>
+          </div>
+          <div class="alert-item alert-info">
+            <div class="alert-icon">⏳</div>
+            <div><strong>Suporte & Atendimento</strong><br>Dados de atendimento do Dia 1 ainda em apuração.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════
+       RIGHT — FERRAMENTAS
+  ══════════════════════════════════ -->
+  <div>
+    <div class="section-label">Atalhos</div>
+    <div class="card tools-panel">
+      <div class="tools-header">
+        <h2>Acesso Rápido</h2>
+        <span>3 ferramentas</span>
+      </div>
+
+      <!-- PLAYBOOK -->
+      <div class="tool-item">
+        <div class="tool-item-name">
+          <span class="icon">📋</span> Playbook
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://script.google.com/a/macros/ifood.com.br/s/AKfycbyAh7PGJZPP94n2HggJMyT18AiQ2bMrG6YpAjA6-wc6RB1tlz50dbRQsUvbY0VSG-Ci/exec" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Acessar
+          </a>
+          <a class="btn btn-secondary" href="https://script.google.com/home/projects/1B_NaP1CwMVepWQFZzgPH_GJ1fkuJMQTdIjkY5cqzGKoysXRSTdn5zcXB" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Código
+          </a>
+        </div>
+      </div>
+
+      <!-- PESQUISA -->
+      <div class="tool-item">
+        <div class="tool-item-name">
+          <span class="icon">🔍</span> Pesquisa
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://script.google.com/a/macros/ifood.com.br/s/AKfycbzxXmdwRyU-Z0ml9GTORfRRsAQsyL93IPuti35ngPZnL9sX_KafiNIv9fd8CcM4h-rZxg/exec" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Acessar
+          </a>
+          <a class="btn btn-secondary" href="https://script.google.com/home/projects/1Yz9-BVSEsuqzgLlDtrFgXB9zHgbDTgI0N5_ThuTm3BfVao5FYt0owv8H" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Código
+          </a>
+        </div>
+      </div>
+
+      <!-- COMPARADOR DE REDE -->
+      <div class="tool-item">
+        <div class="tool-item-name">
+          <span class="icon">⚖️</span> Comparador
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://script.google.com/a/macros/ifood.com.br/s/AKfycbwFw3Hkg-oEOJQKuGHxcElIz4kV_e48PZSMYY2VCddMrvZsgXJuWPEDCh8nJ2n_uIhy/exec" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Acessar
+          </a>
+          <a class="btn btn-secondary" href="https://script.google.com/home/projects/116ROHoPksYADNlEWJ97Ryxb_FBreMlQAzBGjfsXfM5YPiEb5Q9m3lwRB" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Código
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Script rápido para atualizar a data do rodapé automaticamente para o dia em que você abrir
+  document.addEventListener('DOMContentLoaded', () => {
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('pt-BR');
+    document.getElementById('current-date').textContent = formattedDate;
+  });
+</script>
+
+<div class="footer">Atualizado em <span id="current-date"></span> · Operação Eleições 2026 · Benefícios</div>
+
+</body>
+</html>
